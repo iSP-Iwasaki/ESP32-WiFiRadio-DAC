@@ -8,7 +8,7 @@
 //      同じ gain（例 0.30）で d の ON/OFF を比べるのが切り分け。
 //      ON では 16bit->8bit の丸め誤差を次サンプルへ回し、
 //      量子化ノイズを高域側へ寄せる。L/R ごとに誤差を保持する。
-//   ※実機未確認。SSID/PASSWORD は自分の値を入れること。
+//   ※実機確認済み（2026-12-23）。SSID/PASSWORD は自分の値を入れること。
 // va (LCD+SD移植版) で DAC DMA確保に失敗した件のメモリ切り分け版。
 // 変更はメモリ周りだけ:
 //   1) ストリームバッファ 64KB -> 32KB
@@ -16,7 +16,7 @@
 //   3) sprite は pushSprite 後に deleteSprite() で解放 (50x50x2=5KB)
 //   4) setup/startStation の各段で freeHeap / maxAllocHeap を表示
 // 合計で約49KB浮く計算。LCD・SD・WiFi・選局の動きは va のまま。
-// ※実機未確認。SSID/PASSWORD は自分の値を入れること。
+// ※実機確認済み（2026-12-23）。SSID/PASSWORD は自分の値を入れること。
 //
 // v5の変更は1点だけ（切り分け用）:
 //   ストリーム用バッファ 16KB -> 64KB。
@@ -38,7 +38,7 @@
 // AudioOutput を継承した自前の出力クラスで、IDF5 の
 // dac_continuous (DMA) を直接叩いて GPIO25/26 の内蔵DACを鳴らす。
 // ライブラリ: ESP8266Audio（最新版）/ ESP32 Arduinoコア 3.x 系のまま。
-// ※実機未確認。音程が半分／倍に聞こえたら DAC_FREQ_FACTOR を切り替える。
+// ※音程が半分／倍に聞こえたら DAC_FREQ_FACTOR を切り替える。
 
 //ストリーミング用 ヘッダをincludeします。
 #include <WiFi.h>
