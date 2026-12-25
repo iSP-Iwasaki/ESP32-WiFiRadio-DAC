@@ -16,7 +16,10 @@ ESP32内蔵DAC（GPIO25=L / GPIO26=R）で鳴らすWiFiネットラジオです�
 
 ## 使い方
 1. srcのスケッチのSSID / PASSWORDに自分の値を入れる
-2. SDカードにXMAS1.pngを入れる
-3. 書き込んで起動
+2. `src/XMAS1.png`（ツリー画像）をSDカードのルートにコピーする
+3. 書き込んで起動。初回はタッチ校正画面が出るので、四隅の矢印マーカーを順にタッチする
+4. 2回目からは校正なしで前回CHから起動する。校正をやり直すときはシリアルで大文字 `C` を送る
 
-配線はdocs/wiring.md、切り分け記録はdocs/notes.md、回路図はhardware/を見てください。
+![touch calibration](images/touch-calibration.jpg)
+
+配線と切り分けの記録は [docs/ESP32-WiFiRadio-DAC.pdf](docs/ESP32-WiFiRadio-DAC.pdf)、回路図・部品表・ネットリストは `hardware/` を見てください。
